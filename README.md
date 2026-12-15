@@ -2,7 +2,7 @@
 
 **원격 수술 제어 환경에서 디지털 트윈 상호작용성과 인지 자원 배분의 관계: 텔레프레즌스-플로 메커니즘의 근거 지도와 검증 설계 (보충 자료 및 재현 패키지)**
 
-> **Double-Blind Peer Review Notice**: This repository provides anonymized supplementary datasets, reproducible Python analysis scripts, PRISMA 2020 search logs, and cryptographic audit trails for Manuscript ID `2026-00030` (*Journal of HCI Society of Korea*). All author names, coder identities, and institutional affiliations have been removed.
+> **Double-Blind Peer Review Notice**: This repository provides anonymized supplementary datasets, reproducible Python analysis scripts, PRISMA 2020 search logs, and checksum records for Manuscript ID `2026-00030` (*Journal of HCI Society of Korea*). This package is intended for anonymous review; private coding worksheets are not included.
 
 ## 1. Repository Architecture & Workflow (구조도)
 
@@ -10,11 +10,20 @@
 
 ```mermaid
 flowchart TD
-    A["04_search_and_prisma<br/>3DB 12개 검색식 & PRISMA 2020<br/>(1,533건 -> 중복제거 68 -> 60편 확정)"] --> B["05_audit_trail<br/>합의 전 블라인드 코딩 SHA-256 잠금<br/>(선정 50편 / 원문 18편)"]
-    B --> C["02_code/01_cafe_instant_reliability_check.py<br/>독립 이중 코딩 신뢰도 검증<br/>(ICC(2,1)=0.937, 불일치 49건 100% 합의)"]
-    C --> D["01_data/supplementary_dataset_OSF_GitHub_v2.csv<br/>최종 확정 N=60 정제 데이터셋 (28개 변수)"]
-    D --> E["02_code/02_run_final_statistics_and_sensitivity_v2.py<br/>주통계 + 순환성 제거 민감도 + 100,000회 순열검정<br/>(seed=20261203)"]
-    E --> F["03_results/final_stats_and_sensitivity_report_v2.xlsx<br/>8개 시트 통합 통계 리포트 자동 생성"]
+    A["04_search_and_prisma<br/>3개 DB · 검색식 12개<br/>1,533건 식별 → 중복 68건 제거 → 1,465건 선별"]
+    B["합의 전 판정 비교<br/>제목·초록 50건 / 원문 코딩 18편"]
+    C["합의 기록 49건<br/>선별: 포함 3건·제외 9건 / 원문 코딩: 37개 값"]
+    D["01_data<br/>현행 분석 문헌 60편 · 28개 열"]
+    E["02_code<br/>주통계·민감도·공출현 순열검정 100,000회"]
+    F["03_results<br/>8개 시트 통계 보고서·재생성 CSV"]
+    G["선별 포함 3건<br/>최종 원문 적격성·중복 확인 전까지 현행 분석에 미반영"]
+    H["05_audit_trail<br/>합의 전 양식의 체크섬 기록"]
+    A --> D
+    B --> C
+    H -.-> B
+    C -->|"원문 코딩 합의값 대조"| D
+    C -->|"선별 합의"| G
+    D --> E --> F
 ```
 
 ### 1.2 Directory Structure (패키지 폴더 구조)
@@ -25,24 +34,24 @@ HCI-Revising/
 ├── LICENSE                                            # 코드(MIT) + 데이터·문서(CC-BY-4.0) 이중 라이선스
 ├── .gitignore                                         # 비공개 초안(*PRIVATE*), 백업, OS 임시파일 제외
 ├── 01_data/
-│   └── supplementary_dataset_OSF_GitHub_v2.csv        # 최종 확정 60편(S01-S60) 공개 데이터셋 (UTF-8-SIG)
+│   └── supplementary_dataset_OSF_GitHub_v2.csv        # 현행 분석 60편(S01-S60) 공개 데이터셋 (UTF-8-SIG)
 ├── 02_code/
 │   ├── 01_cafe_instant_reliability_check.py           # 합의 전 이중 코딩 신뢰도(ICC, Kappa, AC1/AC2, Alpha) 산출
-│   ├── 02_run_final_statistics_and_sensitivity_v2.py  # 본문 4.1-4.5절 주통계·민감도·15쌍 순열검정 통합 스크립트
+│   ├── 02_run_final_statistics_and_sensitivity_v2.py  # 본문 4장 주통계·민감도·§4.6 공출현 분석 스크립트
 │   └── requirements.txt                               # Python 의존성 패키지 명세
 ├── 03_results/
 │   └── final_stats_and_sensitivity_report_v2.xlsx     # 8개 시트 최종 통계·민감도·정합성 검증 리포트
 ├── 04_search_and_prisma/
-│   ├── 01_PRISMA_final_60_summary.xlsx                # PRISMA 2020 3DB 단계별 집계 및 최종 60편 편입표
+│   ├── 01_PRISMA_final_60_summary.xlsx                # PRISMA 2020 검색·선별 집계 및 현행 60편 장부
 │   └── 02_3DB_search_queries_12.xlsx                  # PubMed·IEEE Xplore·ACM DL 12개 전체 검색식 로그
 └── 05_audit_trail/
-    └── SHA256SUMS_pre_consensus.txt                   # 합의 전 블라인드 초안 무결성 검증용 SHA-256 해시
+    └── SHA256SUMS_pre_consensus.txt                   # 합의 전 코딩 양식의 SHA-256 체크섬 기록
 ```
 
 ## 2. File & Data Dictionary (파일별 상세 명세)
 
 ### 2.1 `01_data/supplementary_dataset_OSF_GitHub_v2.csv`
-최종 편입 문헌 **60편** (`S01`–`S60`)의 서지 정보, 근거군, 연구설계, 6개 품질영역 점수, 표본 보고 구분, 6개 측정지표, 디지털 트윈 3요건 충족 여부 및 코딩 근거를 수록한 28개 열 테이블입니다.
+현행 분석에 사용한 문헌 **60편** (`S01`–`S60`)의 서지 정보, 근거군, 연구설계, 6개 품질영역 점수, 표본 보고 구분, 6개 측정지표, 디지털 트윈 3요건 충족 여부 및 코딩 근거를 수록한 28개 열 테이블입니다.
 
 | 변수 그룹 | 변수명 | 설명 및 값 범위 |
 | :--- | :--- | :--- |
@@ -56,8 +65,8 @@ HCI-Revising/
 | **코딩 근거** | `rationale` | 원문·초록 기반 채점 근거 및 페이지 메모 |
 
 ### 2.2 `02_code/` 분석 스크립트
-- **`01_cafe_instant_reliability_check.py`**: 주저자(Coder 1)와 독립 제2코더(Coder 2)의 합의 전 블라인드 코딩 결과를 `paper_id` 기준으로 자동 매칭해 관찰일치율, Cohen's κ, Linear/Quadratic Weighted κ, Gwet's AC1/AC2, `ICC(2,1)` 95% CI, Krippendorff's α를 산출하고 불일치 셀 목록을 추출합니다.
-- **`02_run_final_statistics_and_sensitivity_v2.py`**: 단일 명령으로 4.1–4.5절 주통계, 순환성 제거 민감도 분석(5영역 총점 및 실증연구 49편 층화), 6개 측정지표 15쌍 공출현(Jaccard, φ, Fisher 정확검정, 100,000회 Monte Carlo 순열검정, BH-FDR q)을 계산해 엑셀 리포트와 공개 CSV를 생성합니다.
+- **`01_cafe_instant_reliability_check.py`**: 두 코더의 합의 전 판정 기록을 식별자로 매칭해 관찰일치율, Cohen's κ, Linear/Quadratic Weighted κ, Gwet's AC1/AC2, `ICC(2,1)` 95% CI, Krippendorff's α를 산출하고 불일치 셀 목록을 추출합니다.
+- **`02_run_final_statistics_and_sensitivity_v2.py`**: 단일 명령으로 원고 4장의 주통계, 순환성 제거 민감도 분석(5영역 총점 및 실증연구 49편 층화), §4.6의 6개 측정지표 15쌍 공출현(Jaccard, φ, Fisher 정확검정, 100,000회 Monte Carlo 순열검정, BH-FDR q)을 계산해 엑셀 리포트와 공개 CSV를 생성합니다.
 
 ### 2.3 `03_results/final_stats_and_sensitivity_report_v2.xlsx` (8개 시트)
 1. `1_Main_and_Sensitivity`: 주통계(4.2–4.4절) 및 심사의견 4-2 순환성 제거 민감도 분석(Sens 1A/1B/2A/2B)
@@ -71,12 +80,13 @@ HCI-Revising/
 
 ## 3. Summary of Verified Findings (주요 검증 결과, N = 60)
 
-- **PRISMA 2020 문헌 선정**: 3개 DB(PubMed 903, IEEE Xplore 593, ACM DL 35) + 인접 수기검색 2건 = 총 **1,533건** 식별 → 중복 **68건** 제거 → **1,465건** 제목·초록 선별 → **1,404건** 제외 → **61건** 원문 확보 시도(미확보 1건은 `S45`, DOI `10.3389/frobt.2021.735566`으로 대체) → 최종 **60편** 편입(A: 20, B: 16, C: 13, D: 11).
+- **PRISMA 2020 문헌 선정**: 3개 DB(PubMed 903, IEEE Xplore 593, ACM DL 35) + 인접 수기검색 2건 = 총 **1,533건** 식별 → 중복 **68건** 제거 → **1,465건** 제목·초록 선별 → **1,404건** 제외 → **61건** 원문 확보 시도(미확보 1건은 `S45`, DOI `10.3389/frobt.2021.735566`으로 대체) → 현행 장부 **60편** 분석(A: 20, B: 16, C: 13, D: 11).
 - **합의 전 이중 코딩 신뢰도**:
   - 6영역 총점: `ICC(2,1) = 0.937` (95% CI `[0.837, 0.976]`, α = `0.935`)
   - 5영역 총점(`q1_design` 제외): `ICC(2,1) = 0.919` (95% CI `[0.791, 0.970]`, α = `0.917`)
-  - 개별 영역(`q1`–`q5`): Linear Weighted κ = `0.663`–`0.870` (Gwet's AC `0.847`–`0.901`); 11/11 지표 기준 통과
-  - 불일치 49건(선정 12건 전원 `Exclude`, 원문 37건 중 제2코더 보수적 채택 24/37 = `64.9%`) 100% 합의 완료
+  - 개별 영역(`q1`–`q5`): Linear Weighted κ = `0.663`–`0.870` (Gwet's AC `0.847`–`0.901`)
+  - 별도 신뢰도 지표: 제목·초록 선별 κ = `0.545`, 설계 유형 κ = `0.452`, 보고완전성 선형 가중 κ = `0.262`. 총점 ICC와 달리 이 세 지표는 본문에 제시한 기준(`0.61`)에 미달했습니다.
+  - 불일치 49건 중 선별 12건은 **포함 3건·제외 9건**으로 합의했고, 원문 코딩 불일치 37개 값은 현행 장부와 일치했습니다. 선별 포함 3건은 현행 60편 분석에 넣지 않았습니다.
 - **주통계 및 민감도 분석 (`seed = 20261203`, `n_perm = 100,000`)**:
   - **전체 품질**: 6영역 중앙값 `6.5` (IQR `5.0–8.0`), 평균 `6.30` (SD `2.68`), Cronbach's α = `0.702`, 제1고유값 `2.56` (설명분산 `42.7%`).
   - **근거군(A–D) 차이**: Kruskal-Wallis H(3) = `12.27`, p = `0.0065`, η²_H = `0.166`; 사후비교 A(`7.5`) vs D(`3.0`) U = `180.5`, |r_rb| = `0.641`, p_Holm = `0.0198` (B vs D p_Holm = `0.0570`).
@@ -89,30 +99,33 @@ HCI-Revising/
 
 ## 4. Quick Reproduction (재현 실행 방법)
 
-Python 3.10 이상 환경에서 아래 명령어를 실행하면 `03_results/final_stats_and_sensitivity_report_v2.xlsx`의 8개 시트가 동일 난수 시드(`20261203`)로 100% 재현됩니다.
+저장소 루트에서 Python 3.10 이상으로 실행합니다. 공개 CSV로 통계 워크북 8개 시트와 공개용 CSV를 다시 생성합니다. 기존 결과를 덮어쓰지 않도록 출력은 `reproduced_results/`에 저장합니다.
 
 ```bash
 # 1. 의존성 설치
-pip install -r 02_code/requirements.txt
+python -m pip install -r 02_code/requirements.txt
 
 # 2. 전체 통계·민감도·100,000회 순열검정 재현 실행
 python 02_code/02_run_final_statistics_and_sensitivity_v2.py \
   --input 01_data/supplementary_dataset_OSF_GitHub_v2.csv \
-  --outdir 03_results \
+  --outdir reproduced_results \
   --n_perm 100000 \
   --seed 20261203
 ```
 
 ## 5. Audit Trail Integrity (SHA-256 감사 추적)
 
-합의 전 독립 블라인드 코딩 초안의 무결성은 합의 시점 이전에 산출된 SHA-256 해시(`05_audit_trail/SHA256SUMS_pre_consensus.txt`)로 봉인되어 있습니다.
-
-```text
-6d9bb4419a80e4cd9aa631d33e483e8c49851c087c3ad1f3a4d33273f035f7e1  01_제2코더용_선정50편_판정초안.xlsx
-b92e303c970f1386124499d812d5db8d4d5b74e7a306f8e32daf993fac043707  02_제2코더용_원문18편_블라인드코딩_초안.xlsx
-```
+[체크섬 기록](05_audit_trail/SHA256SUMS_pre_consensus.txt)은 원본 양식과 파일의 바이트 일치 여부를 대조하기 위한 자료입니다. 해시만으로 코더에게 실제 전달된 자료, 열람 여부 또는 합의 전 판정의 독립성을 입증하지는 않습니다. 비공개 코딩 원본이 필요한 신뢰도 재계산은 §4의 공개 재현 명령 범위에 포함되지 않습니다.
 
 ## 6. License
 
 - **Source Code (`02_code/`)**: MIT License
 - **Data, PRISMA Logs, and Statistical Outputs (`01_data/`, `03_results/`, `04_search_and_prisma/`, `05_audit_trail/`)**: CC-BY-4.0
+
+## 7. Alignment with the Revised Manuscript (개정 원고와의 대조)
+
+| 원고 위치 | 이 저장소에서 확인할 수 있는 범위 |
+| :--- | :--- |
+| **§4.1–4.2 · 문헌 선정과 코딩** | 분석 단위는 현행 장부의 60편입니다. 선별 합의에서 포함으로 기록된 3건은 최종 원문 적격성과 중복 여부를 확인하기 전까지 이 분석에 합산하지 않습니다. 제목·초록 선별 50건과 원문 코딩 18편은 서로 다른 신뢰도 점검 단위입니다. |
+| **§3.2.5·§4.6 · 공출현 분석** | 원고의 Fisher 정확검정 후 BH 보정 결과는 두 쌍 모두 **q ≈ 0.020**입니다. 공개 워크북의 100,000회 순열검정 후 BH 보정 결과는 동일한 두 쌍에서 **q = 0.0183**입니다. 검정 방식에 따른 차이이며, 두 방법에서 유의한 쌍은 같습니다. |
+| **부록 C · 심사의견 5번** | [공개 CSV](01_data/supplementary_dataset_OSF_GitHub_v2.csv)에서 문헌별 직접성·측정지표·영역 점수와 판정 근거를 확인할 수 있습니다. [통계 워크북](03_results/final_stats_and_sensitivity_report_v2.xlsx)과 §4의 명령은 현행 60편 분석의 재현용이며, 비공개 코딩 원본이나 후속 실험의 검정력 분석은 포함하지 않습니다. |
