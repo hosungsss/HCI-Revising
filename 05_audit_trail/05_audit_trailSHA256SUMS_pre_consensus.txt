@@ -1,3 +1,3 @@
 # Pre-Consensus Blind Coding SHA-256 Checksums (Anonymized Audit Trail)
 6d9bb4419a80e4cd9aa631d33e483e8c49851c087c3ad1f3a4d33273f035f7e1  01_제2코더용_선정50편_판정초안.xlsx
-b92e303c970f1386124499d812d5db8d4d5b74e7a306f8e32daf993fac043707  02_제2코더용_원문18편_블라인드코딩_초안.xlsx
+b92e303c970f1386124499d812d5db8d4d5b74e7a306f8e32daf993fac043707  02_제2코더용_원문18편_블라인드코딩_초안.x
