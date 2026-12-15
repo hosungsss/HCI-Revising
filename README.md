@@ -42,28 +42,28 @@ HCI-Revising/
 ## 2. File & Data Dictionary (파일별 상세 명세)
 
 ### 2.1 `01_data/supplementary_dataset_OSF_GitHub_v2.csv`
-최종 편입 문헌 **60편(`S01`–`S60`)**의 서지 정보, 근거군, 연구설계, 6개 품질영역 점수, 표본 보고 구분, 6개 측정지표, 디지털 트윈 3요건 충족 여부 및 코딩 근거를 수록한 28개 열 테이블입니다.
+최종 편입 문헌 **60편** (`S01`–`S60`)의 서지 정보, 근거군, 연구설계, 6개 품질영역 점수, 표본 보고 구분, 6개 측정지표, 디지털 트윈 3요건 충족 여부 및 코딩 근거를 수록한 28개 열 테이블입니다.
 
 | 변수 그룹 | 변수명 | 설명 및 값 범위 |
 | :--- | :--- | :--- |
 | **서지·출처** | `paper_id`, `citation`, `year`, `journal`, `db_source` | 문헌 ID(`S01`–`S60`), 인용, 출판연도, 학술지/학회, 출처 DB(`PubMed`, `IEEE`, `ACM`, `Hand_AdjHCI`) |
 | **분류·직접성** | `evidence_group`, `study_design`, `directness` | 4개 근거군(`A_NetHaptic`, `B_RoboticWorkload`, `C_VRPresenceFlow`, `D_SurgicalDT`), 6개 연구설계(`ExpSim`, `ObsTechEval`, `PoCTechDev`, `ProspCtrlObs`, `ReviewPersp`, `RCT`), 직접성(`Direct`, `SurgDirect`, `AdjHCI`, `ConceptSec`) |
 | **품질 평가 (0–2점)** | `q1_design`, `q2_sample`, `q3_comparator`, `q4_objective`, `q5_clinical_ext`, `q6_reporting` | 설계 강도, 표본 정보, 비교/통제군, 객관적 측정, 임상/외적 타당성, 통계·한계 보고 |
-| **총점·등급** | `total_6domain`, `total_5domain_no_design`, `quality_grade` | 6영역 총점(0–12), `q1_design` 제외 5영역 민감도 총점(0–10), 품질 등급(`상대적으로 높음`≥8, `중간` 6–7, `낮음` 3–5, `매우 낮음`≤2) |
+| **총점·등급** | `total_6domain`, `total_5domain_no_design`, `quality_grade` | 6영역 총점(0–12), `q1_design` 제외 5영역 민감도 총점(0–10), 품질 등급(`상대적으로 높음` ≥ 8, `중간` 6–7, `낮음` 3–5, `매우 낮음` ≤ 2) |
 | **표본 보고 세부** | `q2_nr_flag` | `Reported`, `Partial`, `NR`(미보고), `NA_NonHuman`(비인간/고찰·개념검증) |
 | **측정지표 (이진 0/1)** | `ind_tech`, `ind_subj_wl`, `ind_physio`, `ind_psych`, `ind_perf`, `ind_clin` | 기술/네트워크, 주관적 작업부하(NASA-TLX 등), 생체신호(EEG/HRV/fNIRS 등), 심리/실재감·플로, 과제수행, 임상결과 |
 | **디지털 트윈 3요건** | `dt_digital_rep`, `dt_realtime_sync`, `dt_analytics_feedback` | D군(수술 DT) 대상 디지털 표현, 실시간 동기화, 분석·피드백 요건(0/1) |
 | **코딩 근거** | `rationale` | 원문·초록 기반 채점 근거 및 페이지 메모 |
 
 ### 2.2 `02_code/` 분석 스크립트
-- **`01_cafe_instant_reliability_check.py`**: 주저자(Coder 1)와 독립 제2코더(Coder 2)의 합의 전 블라인드 코딩 결과를 `paper_id` 기준으로 자동 매칭해 관찰일치율, Cohen's $\kappa$, Linear/Quadratic Weighted $\kappa$, Gwet's AC1/AC2, `ICC(2,1)` 95% CI, Krippendorff's $\alpha$를 산출하고 불일치 셀 목록을 추출합니다.
-- **`02_run_final_statistics_and_sensitivity_v2.py`**: 단일 명령으로 4.1–4.5절 주통계, 순환성 제거 민감도 분석(5영역 총점 및 실증연구 49편 층화), 6개 측정지표 15쌍 공출현(Jaccard, $\phi$, Fisher 정확검정, 100,000회 Monte Carlo 순열검정, BH-FDR $q$)을 계산해 엑셀 리포트와 공개 CSV를 생성합니다.
+- **`01_cafe_instant_reliability_check.py`**: 주저자(Coder 1)와 독립 제2코더(Coder 2)의 합의 전 블라인드 코딩 결과를 `paper_id` 기준으로 자동 매칭해 관찰일치율, Cohen's κ, Linear/Quadratic Weighted κ, Gwet's AC1/AC2, `ICC(2,1)` 95% CI, Krippendorff's α를 산출하고 불일치 셀 목록을 추출합니다.
+- **`02_run_final_statistics_and_sensitivity_v2.py`**: 단일 명령으로 4.1–4.5절 주통계, 순환성 제거 민감도 분석(5영역 총점 및 실증연구 49편 층화), 6개 측정지표 15쌍 공출현(Jaccard, φ, Fisher 정확검정, 100,000회 Monte Carlo 순열검정, BH-FDR q)을 계산해 엑셀 리포트와 공개 CSV를 생성합니다.
 
 ### 2.3 `03_results/final_stats_and_sensitivity_report_v2.xlsx` (8개 시트)
 1. `1_Main_and_Sensitivity`: 주통계(4.2–4.4절) 및 심사의견 4-2 순환성 제거 민감도 분석(Sens 1A/1B/2A/2B)
-2. `2_PostHoc_Holm_Pairs`: 근거군(A–D) 간 Holm 보정 Mann-Whitney $U$ 쌍대비교 및 효과크기 $\vert{}r_{rb}\vert{}$
-3. `3_Domain_Descriptives`: 6개 품질영역 기술통계($M$, $SD$, $Mdn$, IQR, 0점·2점 편수), Cronbach's $\alpha$, PCA 제1고유값, 수정 항목-총점 상관
-4. `4_CoOccur_15Pairs_FDR`: 6개 측정지표 15쌍 공출현, Jaccard, $\phi$, Fisher $p$, 10만 회 순열검정 $p$, BH-FDR $q$
+2. `2_PostHoc_Holm_Pairs`: 근거군(A–D) 간 Holm 보정 Mann-Whitney U 쌍대비교 및 효과크기 |r_rb|
+3. `3_Domain_Descriptives`: 6개 품질영역 기술통계(M, SD, Mdn, IQR, 0점·2점 편수), Cronbach's α, PCA 제1고유값, 수정 항목-총점 상관
+4. `4_CoOccur_15Pairs_FDR`: 6개 측정지표 15쌍 공출현, Jaccard, φ, Fisher p, 10만 회 순열검정 p, BH-FDR q
 5. `5_Cluster_x_Indicators`: 근거군(A–D)별 6개 측정지표 분포 교차표
 6. `6_Table6_Design_Audit`: 6개 연구설계 유형별 편수·비율·6영역/5영역 점수 정합성 검증표
 7. `7_Cluster_Summary`: 4개 근거군별 편수·중앙값·IQR·평균 요약
@@ -73,19 +73,19 @@ HCI-Revising/
 
 - **PRISMA 2020 문헌 선정**: 3개 DB(PubMed 903, IEEE Xplore 593, ACM DL 35) + 인접 수기검색 2건 = 총 **1,533건** 식별 → 중복 **68건** 제거 → **1,465건** 제목·초록 선별 → **1,404건** 제외 → **61건** 원문 확보 시도(미확보 1건은 `S45`, DOI `10.3389/frobt.2021.735566`으로 대체) → 최종 **60편** 편입(A: 20, B: 16, C: 13, D: 11).
 - **합의 전 이중 코딩 신뢰도**:
-  - 6영역 총점 `ICC(2,1) = 0.937` (95% CI `[0.837, 0.976]`, $\alpha = 0.935$)
-  - 5영역 총점(`q1_design` 제외) `ICC(2,1) = 0.919` (95% CI `[0.791, 0.970]`, $\alpha = 0.917$)
-  - 개별 영역(`q1`–`q5`) Linear Weighted $\kappa = 0.663$–$0.870$ (Gwet's AC $0.847$–$0.901$); 11/11 지표 기준 통과
-  - 불일치 49건(선정 12건 전원 `Exclude`, 원문 37건 중 제2코더 보수적 채택 24/37 = 64.9%) 100% 합의 완료
+  - 6영역 총점: `ICC(2,1) = 0.937` (95% CI `[0.837, 0.976]`, α = `0.935`)
+  - 5영역 총점(`q1_design` 제외): `ICC(2,1) = 0.919` (95% CI `[0.791, 0.970]`, α = `0.917`)
+  - 개별 영역(`q1`–`q5`): Linear Weighted κ = `0.663`–`0.870` (Gwet's AC `0.847`–`0.901`); 11/11 지표 기준 통과
+  - 불일치 49건(선정 12건 전원 `Exclude`, 원문 37건 중 제2코더 보수적 채택 24/37 = `64.9%`) 100% 합의 완료
 - **주통계 및 민감도 분석 (`seed = 20261203`, `n_perm = 100,000`)**:
-  - **전체 품질**: 6영역 중앙값 `6.5` (IQR `5.0–8.0`), 평균 `6.30` (SD `2.68`), Cronbach's $\alpha = 0.702$, 제1고유값 `2.56` (설명분산 `42.7%`).
-  - **근거군(A–D) 차이**: Kruskal-Wallis $H(3) = 12.27$, $p = 0.0065$, $\eta^2_H = 0.166$; 사후비교 A(`7.5`) vs D(`3.0`) $U = 180.5$, $\vert{}r_{rb}\vert{} = 0.641$, $p_{\text{Holm}} = 0.0198$ (B vs D $p_{\text{Holm}} = 0.0570$).
-  - **직접성(Directness)**: $H(3) = 12.89$, $p = 0.0049$, $\eta^2_H = 0.177$; 서열 상관 $\rho = 0.163$, $p = 0.2122$.
-  - **6영역 프로파일**: Friedman $\chi^2(5) = 62.60$, $p < 0.0001$, Kendall's $W = 0.209$ (평균 순: `q4` `1.60` > `q3` `1.15` > `q5` `0.98` > `q1` `0.97` > `q6` `0.88` > `q2` `0.72`).
-  - **표본 정보(`q2_sample`) 0점 분해**: 0점 28편(46.7%) = `NA_NonHuman` 8편(13.3%) + `NR` 20편(33.3%); `Partial` 21편(35.0%); `Reported` 11편(18.3%).
-  - **연도·다양성·설계유형**: 출판연도 $\rho = 0.032$ ($p = 0.8099$), 측정지표 다양성 $\rho = 0.540$ ($p < 0.0001$), 연구설계 $H(5) = 20.63$ ($p = 0.0010$, $\eta^2_H = 0.289$; `ExpSim` 30, `ObsTechEval` 11, `PoCTechDev` 7, `ProspCtrlObs` 6, `ReviewPersp` 4, `RCT` 2).
-  - **순환성 제거 민감도 분석**: `q1_design` 제외 5영역 기준 설계유형 $H(5) = 17.92$ ($p = 0.0030$, $\eta^2_H = 0.239$), 근거군 $H(3) = 10.80$ ($p = 0.0128$, $\eta^2_H = 0.139$); 실증연구 층화(N=49) 시 근거군 $H(3) = 5.08$ ($p = 0.1658$), 설계유형 5영역 $H(3) = 4.91$ ($p = 0.1782$).
-  - **측정지표 15쌍 공출현(BH-FDR $q < 0.05$)**: `ind_tech × ind_physio` (동시출현 2, Jaccard `0.048`, $\phi = -0.404$, $p_{\text{perm}} = 0.00244$, $q = 0.0183$) 및 `ind_tech × ind_psych` (동시출현 1, Jaccard `0.025`, $\phi = -0.400$, $p_{\text{perm}} = 0.00239$, $q = 0.0183$)만 유의한 부적 공출현(분절) 확인; `ind_physio × ind_psych` 동시출현 **0건**.
+  - **전체 품질**: 6영역 중앙값 `6.5` (IQR `5.0–8.0`), 평균 `6.30` (SD `2.68`), Cronbach's α = `0.702`, 제1고유값 `2.56` (설명분산 `42.7%`).
+  - **근거군(A–D) 차이**: Kruskal-Wallis H(3) = `12.27`, p = `0.0065`, η²_H = `0.166`; 사후비교 A(`7.5`) vs D(`3.0`) U = `180.5`, |r_rb| = `0.641`, p_Holm = `0.0198` (B vs D p_Holm = `0.0570`).
+  - **직접성(Directness)**: H(3) = `12.89`, p = `0.0049`, η²_H = `0.177`; 서열 상관 ρ = `0.163`, p = `0.2122`.
+  - **6영역 프로파일**: Friedman χ²(5) = `62.60`, p < `0.0001`, Kendall's W = `0.209` (평균 순: `q4` `1.60` > `q3` `1.15` > `q5` `0.98` > `q1` `0.97` > `q6` `0.88` > `q2` `0.72`).
+  - **표본 정보(`q2_sample`) 0점 분해**: 0점 28편(`46.7%`) = `NA_NonHuman` 8편(`13.3%`) + `NR` 20편(`33.3%`); `Partial` 21편(`35.0%`); `Reported` 11편(`18.3%`).
+  - **연도·다양성·설계유형**: 출판연도 ρ = `0.032` (p = `0.8099`), 측정지표 다양성 ρ = `0.540` (p < `0.0001`), 연구설계 H(5) = `20.63` (p = `0.0010`, η²_H = `0.289`; `ExpSim` 30, `ObsTechEval` 11, `PoCTechDev` 7, `ProspCtrlObs` 6, `ReviewPersp` 4, `RCT` 2).
+  - **순환성 제거 민감도 분석**: `q1_design` 제외 5영역 기준 설계유형 H(5) = `17.92` (p = `0.0030`, η²_H = `0.239`), 근거군 H(3) = `10.80` (p = `0.0128`, η²_H = `0.139`); 실증연구 층화(N = 49) 시 근거군 H(3) = `5.08` (p = `0.1658`), 설계유형 5영역 H(3) = `4.91` (p = `0.1782`).
+  - **측정지표 15쌍 공출현(BH-FDR q < 0.05)**: `ind_tech × ind_physio` (동시출현 2, Jaccard `0.048`, φ = `-0.404`, p_perm = `0.00244`, q = `0.0183`) 및 `ind_tech × ind_psych` (동시출현 1, Jaccard `0.025`, φ = `-0.400`, p_perm = `0.00239`, q = `0.0183`)만 유의한 부적 공출현(분절) 확인; `ind_physio × ind_psych` 동시출현 **0건**.
 
 ## 4. Quick Reproduction (재현 실행 방법)
 
