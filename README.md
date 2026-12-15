@@ -16,7 +16,7 @@ flowchart TD
     D["01_data<br/>현행 분석 문헌 60편 · 28개 열"]
     E["02_code<br/>주통계·민감도·공출현 순열검정 100,000회"]
     F["03_results<br/>8개 시트 통계 보고서·재생성 CSV"]
-    G["선별 포함 3건<br/>최종 원문 적격성·중복 확인 전까지 현행 분석에 미반영"]
+    G["선별 포함 3건<br/>원문 기준 적격 2건 / 자료원 중복 검토 1건<br/>현행 60편 분석에는 미반영"]
     H["05_audit_trail<br/>합의 전 양식의 체크섬 기록"]
     A --> D
     B --> C
@@ -58,7 +58,7 @@ HCI-Revising/
 | **서지·출처** | `paper_id`, `citation`, `year`, `journal`, `db_source` | 문헌 ID(`S01`–`S60`), 인용, 출판연도, 학술지/학회, 출처 DB(`PubMed`, `IEEE`, `ACM`, `Hand_AdjHCI`) |
 | **분류·직접성** | `evidence_group`, `study_design`, `directness` | 4개 근거군(`A_NetHaptic`, `B_RoboticWorkload`, `C_VRPresenceFlow`, `D_SurgicalDT`), 6개 연구설계(`ExpSim`, `ObsTechEval`, `PoCTechDev`, `ProspCtrlObs`, `ReviewPersp`, `RCT`), 직접성(`Direct`, `SurgDirect`, `AdjHCI`, `ConceptSec`) |
 | **품질 평가 (0–2점)** | `q1_design`, `q2_sample`, `q3_comparator`, `q4_objective`, `q5_clinical_ext`, `q6_reporting` | 설계 강도, 표본 정보, 비교/통제군, 객관적 측정, 임상/외적 타당성, 통계·한계 보고 |
-| **총점·등급** | `total_6domain`, `total_5domain_no_design`, `quality_grade` | 6영역 총점(0–12), `q1_design` 제외 5영역 민감도 총점(0–10), 품질 등급(`상대적으로 높음` ≥ 8, `중간` 6–7, `낮음` 3–5, `매우 낮음` ≤ 2) |
+| **총점·참고 등급** | `total_6domain`, `total_5domain_no_design`, `quality_grade` | 6영역 총점(0–12), `q1_design` 제외 5영역 민감도 총점(0–10). `quality_grade`는 최초 투고본 및 기존 CSV와의 호환을 위해 남긴 참고 열로, 개정 원고의 통계 검정과 본문 분석에는 사용하지 않습니다. |
 | **표본 보고 세부** | `q2_nr_flag` | `Reported`, `Partial`, `NR`(미보고), `NA_NonHuman`(비인간/고찰·개념검증) |
 | **측정지표 (이진 0/1)** | `ind_tech`, `ind_subj_wl`, `ind_physio`, `ind_psych`, `ind_perf`, `ind_clin` | 기술/네트워크, 주관적 작업부하(NASA-TLX 등), 생체신호(EEG/HRV/fNIRS 등), 심리/실재감·플로, 과제수행, 임상결과 |
 | **디지털 트윈 3요건** | `dt_digital_rep`, `dt_realtime_sync`, `dt_analytics_feedback` | D군(수술 DT) 대상 디지털 표현, 실시간 동기화, 분석·피드백 요건(0/1) |
@@ -126,6 +126,6 @@ python 02_code/02_run_final_statistics_and_sensitivity_v2.py \
 
 | 원고 위치 | 이 저장소에서 확인할 수 있는 범위 |
 | :--- | :--- |
-| **§4.1–4.2 · 문헌 선정과 코딩** | 분석 단위는 현행 장부의 60편입니다. 선별 합의에서 포함으로 기록된 3건은 최종 원문 적격성과 중복 여부를 확인하기 전까지 이 분석에 합산하지 않습니다. 제목·초록 선별 50건과 원문 코딩 18편은 서로 다른 신뢰도 점검 단위입니다. |
+| **§4.1–4.2 · 문헌 선정과 코딩** | 분석 단위는 현행 장부의 60편입니다. 선별 합의에서 포함으로 기록된 3건 중 2건은 원문 선정 기준에 부합했고, 1건은 기존 문헌과 공개 자료원을 공유해 별도 집계를 보류했습니다. 3건 모두 현재 공개된 60편 분석에는 포함하지 않았습니다. 제목·초록 선별 50건과 원문 코딩 18편은 서로 다른 신뢰도 점검 단위입니다. |
 | **§3.2.5·§4.6 · 공출현 분석** | 원고의 Fisher 정확검정 후 BH 보정 결과는 두 쌍 모두 **q ≈ 0.020**입니다. 공개 워크북의 100,000회 순열검정 후 BH 보정 결과는 동일한 두 쌍에서 **q = 0.0183**입니다. 검정 방식에 따른 차이이며, 두 방법에서 유의한 쌍은 같습니다. |
 | **부록 C · 심사의견 5번** | [공개 CSV](01_data/supplementary_dataset_OSF_GitHub_v2.csv)에서 문헌별 직접성·측정지표·영역 점수와 판정 근거를 확인할 수 있습니다. [통계 워크북](03_results/final_stats_and_sensitivity_report_v2.xlsx)과 §4의 명령은 현행 60편 분석의 재현용이며, 비공개 코딩 원본이나 후속 실험의 검정력 분석은 포함하지 않습니다. |

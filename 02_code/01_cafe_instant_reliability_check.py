@@ -1,27 +1,13 @@
-"""
-02_cafe_instant_reliability_check.py
-------------------------------------------------------------------------------
-[카페 미팅 종료 10분 전(1:50~2:00) 현장 즉시 판정 & 불일치 추출 스크립트]
+"""합의 전 문헌 선별·원문 코딩의 평가자 간 신뢰도를 산출한다.
 
-기능:
-  1) 주저자 전체 원문 코딩 파일(coder1_raw.xlsx)과 제2코더 14편 블라인드 파일(coder2_fulltext_14_BLIND.xlsx)을
-     paper_id 기준으로 자동 매칭합니다. (주저자 파일이 45+편 전체여도 14편만 자동 교집합 비교!)
-  2) 선정 50편(screening_50_key_PRIVATE.xlsx vs coder2_screening_50_BLIND.xlsx)의
-     합의 전 관찰일치율, Cohen's kappa, Gwet's AC1 즉시 산출
-  3) 원문 14편의 합의 전 신뢰도 일체 즉시 산출:
-     - 명목/이진(study_design, directness, 6개 측정지표, DT 3요건): 일치율, Cohen's kappa, Gwet's AC1
-     - 6개 품질영역(q1~q6): 정확일치율, ±1일치율, Linear Weighted kappa(기준 >=.61), Quad Weighted kappa, Gwet's AC2
-     - 총점(6영역 0-12 & 설계강도 제외 5영역 0-10): ICC(2,1) 95% CI(기준 >=.75), Krippendorff's alpha
-  4) 카페 테이블에서 5분 만에 바로 합의할 수 있도록 불일치 셀만 터미널과 엑셀(cafe_instant_report.xlsx)에 출력!
+두 코더의 원문 판정 파일은 paper_id로, 선택 입력인 선별 판정 파일은
+record_id로 조인하여 일치하는 항목만 비교한다. 입력 표본 수는 고정하지
+않는다. 관찰일치율, Cohen의 κ(가중 포함), Gwet AC1/AC2, 총점의
+ICC(2,1) 및 95% 신뢰구간, Krippendorff의 α를 산출한다. 불일치 목록과
+신뢰도 보고서는 지정한 출력 폴더에 저장한다.
 
-사용법:
-  python 01_scripts/02_cafe_instant_reliability_check.py ^
-      --c1 coder1_raw.xlsx ^
-      --c2 05_cafe_outputs/coder2_fulltext_14_BLIND.xlsx ^
-      --screen_c1 05_cafe_outputs/screening_50_key_PRIVATE.xlsx ^
-      --screen_c2 05_cafe_outputs/coder2_screening_50_BLIND.xlsx ^
-      --outdir 05_cafe_outputs
-------------------------------------------------------------------------------
+입력 파일 옵션과 실행 방법은 --help를 참고한다. 합의 전 판정 원본은
+익명 공개 패키지에 포함하지 않는다.
 """
 
 import argparse
@@ -176,11 +162,11 @@ def save_cafe_report(rel_df, diff_df, out_path):
 
 
 def main():
-    p = argparse.ArgumentParser(description="카페 현장 10초 신뢰도 판정 및 5분 합의 불일치 추출기")
-    p.add_argument("--c1", required=True, help="주저자 원문 코딩 파일 (전체 45+편 또는 14편)")
-    p.add_argument("--c2", required=True, help="제2코더 원문 14편 블라인드 응답 파일")
-    p.add_argument("--screen_c1", default=None, help="(선택) 주저자 선정 50편 정답 키")
-    p.add_argument("--screen_c2", default=None, help="(선택) 제2코더 선정 50편 응답 파일")
+    p = argparse.ArgumentParser(description="합의 전 코딩 신뢰도 산출 및 불일치 추출")
+    p.add_argument("--c1", required=True, help="코더 1 원문 판정 워크북")
+    p.add_argument("--c2", required=True, help="코더 2 원문 판정 워크북")
+    p.add_argument("--screen_c1", default=None, help="(선택) 코더 1 선별 판정 워크북")
+    p.add_argument("--screen_c2", default=None, help="(선택) 코더 2 선별 판정 워크북")
     p.add_argument("--outdir", default="05_cafe_outputs", help="출력 폴더")
     args = p.parse_args()
 
@@ -315,7 +301,7 @@ def main():
     out_xlsx = os.path.join(args.outdir, "cafe_instant_reliability_and_diff.xlsx")
     save_cafe_report(rel_df, diff_df, out_xlsx)
 
-    print("\n================ [카페 현장 10초 즉시 판정] 합의 전 신뢰도 결과 ================")
+    print("\n================ 합의 전 코딩 신뢰도 결과 ================")
     print(rel_df[["Stage", "Variable", "Exact_%", "Kappa_or_LinW", "Gwet_AC", "ICC_Alpha", "Cafe_Status"]].to_string(index=False))
     print(f"\n[현장 5분 합의 대상] 불일치 셀 총 {len(diff_df)}건 -> {out_xlsx}")
     if len(diff_df) > 0:
