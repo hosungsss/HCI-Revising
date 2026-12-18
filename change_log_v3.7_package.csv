@@ -1,0 +1,6 @@
+﻿paper_id,field,old,new
+S03,rationale,"[초록·표6 기준] 5G 전향 대조 임상(43.4ms, N=40), 필요시 원문 확인 권장","원문 PDF 3 Methods/Study design; 6 Evaluation; 8 Results/Table 1: 원격·현지 담낭절제 전향 대조 임상. 원격군 20명, 현지군 20명으로 환자 결과와 지연을 함께 보고. (근거 위치는 historical_45_evidence_crosswalk.csv와 동일)"
+S09,rationale,"[초록·표6 기준] 150km 상용망 원격수술 현장실험, 필요시 원문 확인 권장",원문 PDF 2–3 Materials and methods; 3 technical and task results; 8 Limitations: 상용망 150km 원격 실험. 숙련 외과의 6명과 비숙련 외과의 6명의 지연·과제 수행 평가. (근거 위치는 historical_45_evidence_crosswalk.csv와 동일)
+S42,rationale,"PDF p.1 초록 Participants: 수술계획 DT 적용 4명, 기존 비교군과 구분. 정적 계획이지 실시간 상태 동기화가 아님.","원문 PDF 2 Methods/controls; 3–6 Results; 6 Table 2; 7 limitations: 재발 부인암 수술계획 정적 DT 4명, 역사대조 8명. 수술·입원·합병증을 비교. (근거 위치는 historical_45_evidence_crosswalk.csv와 동일)"
+S46,rationale,"Cui 등 [20] 저자 공개 전문 §II-A, §III: 시각 피드백 지연에 따른 EEG와 분류를 보고. 과제 시간·오류 결과는 이 연구의 직접 결과가 아님. EEG에 근거한 객관지표 점수는 유지.","Kumar 등(2023, ICRA) 저자 공개 전문 §II-A, §III: 시각 피드백 지연에 따른 EEG와 분류를 보고. 과제 시간·오류 결과는 이 연구의 직접 결과가 아님. EEG에 근거한 객관지표 점수는 유지."
+S55,rationale,"N=9 surgeons counterbalanced LLM vs speech VUI(6 tasks)+2 live surgeries, TCT/NASA-RTLX/SUS, p.3205-3218","N=9 surgeons counterbalanced LLM vs speech VUI(6 tasks)+2 live surgeries, TCT/NASA-RTLX/SUS, p.3205-3220"

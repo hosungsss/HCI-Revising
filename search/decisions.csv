@@ -1,0 +1,6 @@
+﻿record_id,doi,baseline_status,final_review_status,reason,analysis_id
+PM_42442699,10.1055/a-2856-4955,NotRetrieved,NotRetrieved,기존 저널 전문 미확보. 원래의 S45 슬롯과 별도이며 Hagmann(PM_34621791) 유지.,
+PM_42473205,10.1177/15569845261453087,Included,NotRetrieved,저널 전문 미확보. 출판사 초록·동반 학회초록은 보조 근거로만 사용.,S14
+PM_38242909,10.1038/s41539-024-00216-y,ScreenExcluded,FullTextExcluded,E2: 현행 S24와 동일한 PhysioNet 10.13026/qj5m-n649 v1.0.0의 이차분석 계열. 별도 논문이나 독립 표본 확인이 없어 중복 집계하지 않음.,
+PM_32705574,10.1007/s11701-020-01129-9,ScreenExcluded,Included,로봇 수술 훈련 과제의 NASA-TLX와 객관적 수행; 비무작위·자가선택 노출.,S61
+PM_30515284,10.1155/2018/5435097,ScreenExcluded,Included,수술 AR 시뮬레이터의 사용자 평가·작업부하와 기술적 공간 정확도; 임상 또는 객관 수술 수행으로 코딩하지 않음.,S62

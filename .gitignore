@@ -7,3 +7,8 @@ Thumbs.db
 *.gdoc
 *PRIVATE*
 *backup*
+*.xlsx
+*.docx
+*.pdf
+*.zip
+reproduced*/

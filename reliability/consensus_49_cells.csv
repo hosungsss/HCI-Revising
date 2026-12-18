@@ -1,0 +1,50 @@
+﻿paper_id,citation_or_title,variable,coder1_val,coder2_val,consensus_val,consensus_note
+PM_42417362,[The use of augmented reality technologies in urol,screening_decision,Exclude,Include,Exclude,"비뇨기과 AR 응용을 폭넓게 다룬 고찰로, 선정 대상 기전과의 직접성이 낮음(E2)."
+PM_32705574,Medical student experience with robot-assisted sur,screening_decision,Exclude,Include,Include,의대생 23명의 로봇수술 과제 시간·조작 오류와 NASA-TLX 작업부하를 측정함.
+PM_33041978,"Indications, Techniques, and Outcomes of Robot-Ass",screening_decision,Exclude,Include,Exclude,"로봇 보조 SEEG의 시술 정확도·안전성 고찰이며, 조작자 HCI 평가 결과는 미보고(E4)."
+PM_30930317,Novel Operation Support Robot with Sensory-Motor F,screening_decision,Exclude,Include,Exclude,"신경혈관 로봇의 힘 피드백·모형 삽입 검증이며, 사람 대상 평가 결과는 미보고(E4)."
+IEEE_271,Semi-Autonomous Assistance for Telesurgery Under C,screening_decision,Exclude,Include,Exclude,12명 원격수술 실험의 시간·작업부하를 보고함. 개입의 중심이 반자율 보조여서 제외함(E1).
+IEEE_421,A Plastic Surgery Simulator Enriched with Surgical,screening_decision,Exclude,Include,Exclude,"성형외과 VR 훈련 시스템 설계 제안이며, 사용자 수행·학습 결과는 미보고(E4)."
+IEEE_350,A preliminary quantitative EEG study on Augmented ,screening_decision,Exclude,Include,Exclude,AR 조건의 EEG·오차를 측정했으나 실험 과제가 일반 점 잇기임(E3).
+PM_30515284,How to Build a Patient-Specific Hybrid Simulator f,screening_decision,Exclude,Include,Include,HoloLens 고관절 수술 훈련에서 위치 정확도·작업부하·사용성을 평가함.
+IEEE_394,Development of a Three-Fingered Robotic Hand-Like ,screening_decision,Exclude,Include,Exclude,"로봇 겸자의 출력과 모의 신절제술 보조를 시험했으며, 조작자 수행 결과는 미보고(E4)."
+PM_38242909,Development of performance and learning rate evalu,screening_decision,Exclude,Include,Include,26명의 로봇수술 시뮬레이터 수행·학습률을 EEG와 시선 지표로 분석함.
+PM_33972199,Virtual reality simulation in plastic surgery trai,screening_decision,Exclude,Include,Exclude,"성형외과 VR 교육 전반의 고찰로, 선정 대상 기전과의 직접성이 낮음(E2)."
+PM_41367036,Kinematic design of linkage-based haptic interface,screening_decision,Exclude,Include,Exclude,"의료용 햅틱 인터페이스의 기구학 고찰이며, 조작자 HCI 평가 결과는 미보고(E4)."
+S05,George Moustris et al. (2023),study_design,ExpSim,PoCTechDev,PoCTechDev,"외과의 1명의 5G 팬텀 시연으로, 단일 설정의 프로토타입 검증임(PDF 3–6쪽)."
+S10,Christopher Nguan et al. (2008),study_design,ProspCtrlObs,ExpSim,ExpSim,생체 돼지 수술에서 로봇 직결·장거리 회선 경유 조건을 비교함(PDF 2–5쪽).
+S11,R Rayman et al. (2007),study_design,ProspCtrlObs,ExpSim,ExpSim,돼지 15마리에서 지상·위성망과 위성 대역폭 조건을 조작함(PDF 2–3쪽).
+S12,Brett M Harnett et al. (2008),study_design,ObsTechEval,PoCTechDev,PoCTechDev,UAV 통신망을 이용한 RAVEN 로봇의 현장 프로토타입 시연임(PDF 2–6쪽).
+S22,Khurshid A Guru et al. (2015),study_design,ObsTechEval,ProspCtrlObs,ObsTechEval,외과의 1명의 실제 수술 51건에서 별도 조건 조작 없이 EEG 등을 관찰함(PDF 2쪽).
+S27,Ernest D Gomez et al. (2025),study_design,RCT,ProspCtrlObs,ProspCtrlObs,첫 배정 이후 전공의 연차별로 순차 교대한 전향적 비교임(PDF 3–4쪽).
+S60,Bonne et al. (2022),study_design,PoCTechDev,ExpSim,PoCTechDev,공저자 1명의 지연·손실 벤치 시험을 디지털 트윈 기술 검증으로 분류함(PDF 4–7쪽).
+S04,Liqing Xu et al. (2024),q2_nr_flag,Reported,Partial,Partial,"집도의 수와 경력을 보고했으며, 모집 기준·검정력 근거는 미보고(PDF 3–4쪽)."
+S17,Gyusung I Lee et al. (2014),q2_nr_flag,Partial,Reported,Reported,"외과의 13명의 숙련도, 모집 분야와 건강상 제외 기준을 명시함(PDF 3쪽)."
+S57,Ishida et al. (2023),q2_nr_flag,Partial,Reported,Partial,"참가자 4명의 직급을 보고했고, 술기 지식 요건의 판정법은 미보고(PDF 4쪽)."
+S12,Brett M Harnett et al. (2008),ind_perf,1,0,0,봉합 시연을 정성적으로 기술했고 객관적 과제 시간·오류 수는 미보고(PDF 4–5쪽).
+S28,Jessy Barré et al. (2019),ind_perf,0,1,1,실제 수술의 스테이플링 소요시간을 21.9±6.2분으로 보고함(PDF 2쪽).
+S10,Christopher Nguan et al. (2008),ind_clin,1,0,0,문합의 누출을 생체 돼지에서 측정했으며 환자 임상 결과는 미보고(PDF 4쪽).
+S11,R Rayman et al. (2007),ind_clin,1,0,0,혈관 개통성을 돼지에서 평가했으며 환자 임상 결과는 미보고(PDF 2–4쪽).
+S27,Ernest D Gomez et al. (2025),q1_design,2,1,1,첫 배정 이후 수련연차별 순차 교대 절차를 따름(PDF 3–4쪽).
+S60,Bonne et al. (2022),q1_design,0,1,0,공저자 1명의 DT 기능 검증으로 분류해 기술개발 설계 기준을 적용함(PDF 4–7쪽).
+S04,Liqing Xu et al. (2024),q2_sample,2,1,1,"집도의 수·경력을 보고했으며, 구체적 모집 기준·검정력 근거는 미보고(PDF 3–4쪽)."
+S17,Gyusung I Lee et al. (2014),q2_sample,1,2,2,"표본 13명의 숙련도와 모집 분야, 건강상 제외 기준을 명시함(PDF 3쪽)."
+S57,Ishida et al. (2023),q2_sample,1,2,1,"표본 4명의 직급과 요구 지식은 제시했고, 지식 판정법·검정력은 미보고(PDF 4쪽)."
+S04,Liqing Xu et al. (2024),q3_comparator,1,0,0,"5G·유선 적용을 기술했고, 같은 과업의 네트워크 대조 비교는 미보고(PDF 3–5쪽)."
+S56,Li et al. (2020),q3_comparator,1,0,0,숙련도 집단이 동일한 가상 수술실 과제를 수행해 별도 기술 대조 조건이 없음(PDF 3·5쪽).
+S12,Brett M Harnett et al. (2008),q4_objective,1,0,0,"봉합 난이도를 정성적으로 기술했고, 완료 시간·오류 등 객관지표는 미보고(PDF 4–5쪽)."
+S28,Jessy Barré et al. (2019),q4_objective,0,1,1,실제 스테이플링 소요시간을 객관적 수행지표 한 종류로 보고함(PDF 2쪽).
+S55,Javaheri et al. (2025),q4_objective,1,2,2,"완료 시간, 성공까지의 시도 횟수, 인식·실행 오류율을 보고함(PDF 8–10쪽)."
+S05,George Moustris et al. (2023),q5_clinical_ext,1,2,2,실제 복강경 외과의가 팬텀을 사용한 로봇수술 과제를 수행함(PDF 6쪽).
+S12,Brett M Harnett et al. (2008),q5_clinical_ext,1,2,2,실제 외과의 2명이 비생체 수술 모형을 조작함(PDF 4–5쪽).
+S16,Kaiqi Wei et al. (2025),q5_clinical_ext,1,2,2,로봇수술 250건 초과 경험의 외과의가 시뮬레이터 과제를 수행함(PDF 2쪽).
+S04,Liqing Xu et al. (2024),q6_reporting,2,1,1,"기술통계·장비·한계는 보고했고, 추론검정과 신뢰구간은 미보고(PDF 3–5쪽)."
+S10,Christopher Nguan et al. (2008),q6_reporting,2,1,1,"수술 시간 비교 p값은 보고했고, 효과크기 또는 신뢰구간은 미보고(PDF 4–6쪽)."
+S11,R Rayman et al. (2007),q6_reporting,2,1,1,"p값과 네트워크 설정은 보고했고, 효과크기 또는 신뢰구간은 미보고(PDF 2–6쪽)."
+S15,Wei Liao et al. (2025),q6_reporting,2,1,1,"NASA-TLX 평균의 95% 신뢰구간을 보고했고, 가설검정은 미보고(PDF 4–9쪽)."
+S16,Kaiqi Wei et al. (2025),q6_reporting,2,1,1,"AUC 0.807을 점추정치로 보고했고, 추론검정과 신뢰구간은 미보고(PDF 4–5쪽)."
+S17,Gyusung I Lee et al. (2014),q6_reporting,2,1,1,"검정통계량과 p값은 보고했고, 효과크기 또는 신뢰구간은 미보고(PDF 5–9쪽)."
+S28,Jessy Barré et al. (2019),q6_reporting,2,1,1,"비모수 검정 p값은 보고했고, 효과크기 또는 신뢰구간은 미보고(PDF 2–7쪽)."
+S55,Javaheri et al. (2025),q6_reporting,2,1,1,"장비·한계·p값은 보고했고, 효과크기 또는 신뢰구간은 미보고(PDF 8–10·14–15쪽)."
+S56,Li et al. (2020),q6_reporting,2,1,1,"검정과 p값은 보고했고, 효과크기 또는 신뢰구간은 미보고(PDF 3–5쪽)."
+S57,Ishida et al. (2023),q6_reporting,2,1,1,"평균·표준편차는 보고했고, 검정값·효과크기·신뢰구간은 미보고(PDF 4–5쪽)."

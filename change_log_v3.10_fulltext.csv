@@ -1,0 +1,16 @@
+﻿paper_id,field,old,new,basis
+S47,q1_design,1,2,순서 무작위화 명시
+S47,q2_sample,2,1,모집 기준·검정력 근거 없음
+S47,q2_nr_flag,Reported,Partial,
+S49,q1_design,1,2,역균형 명시
+S49,total_6domain,7,8,
+S50,q3_comparator,2,1,조건 순서 고정
+S50,total_6domain,8,7,
+S58,q1_design,1,2,역균형·Latin square 명시
+S58,total_6domain,8,9,
+S58,ind_subj_wl,0,1,NASA-TLX
+S48,rationale,,보관본 1쪽 기준 명시,원문 전체 대조 필요
+S51,rationale,,보관본 1쪽 기준 명시,원문 전체 대조 필요
+S53,rationale,,보관본 1쪽 기준 명시,원문 전체 대조 필요
+S52,rationale,,원문 위치 기재,점수 유지
+S54,rationale,,원문 위치 기재,점수 유지

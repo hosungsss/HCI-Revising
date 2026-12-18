@@ -1,0 +1,1209 @@
+{
+  "n": 61,
+  "input_sha256": "74dc6901ad89efa3bddddb67b1341fe64f31dd19a5dfc03413b315a76f6771ad",
+  "analysis": {
+    "permutations": 100000,
+    "seed": 20261203
+  },
+  "sens": {
+    "primary": {
+      "n": 61,
+      "df": 3,
+      "H": 7.084727283613878,
+      "p": 0.0692457003451051,
+      "eta2": 0.07166188216866452
+    },
+    "S1": {
+      "n": 61,
+      "df": 3,
+      "H": 7.562021194018665,
+      "p": 0.05598609511600562,
+      "eta2": 0.0800354595441871
+    },
+    "S2": {
+      "n": 57,
+      "df": 3,
+      "H": 3.47844804218066,
+      "p": 0.3235681137589416,
+      "eta2": 0.009027321550578492
+    },
+    "S2p": {
+      "n": 51,
+      "df": 3,
+      "H": 4.140486823277771,
+      "p": 0.24668823681980723,
+      "eta2": 0.024265677091016413
+    },
+    "S3": {
+      "n": 32,
+      "df": 3,
+      "H": 4.02008921316134,
+      "p": 0.2593030129781693,
+      "eta2": 0.03643175761290499
+    },
+    "S4": {
+      "n": 61,
+      "df": 3,
+      "H": 7.084727283613878,
+      "p": 0.0692457003451051,
+      "eta2": 0.07166188216866452
+    },
+    "S6": {
+      "n": 61,
+      "df": 3,
+      "H": 6.595790931858156,
+      "p": 0.08596033907012744,
+      "eta2": 0.063084051436108
+    }
+  },
+  "design_kw": {
+    "n": 61,
+    "df": 5,
+    "H": 23.647576902376933,
+    "p": 0.00025371645305966733,
+    "eta2": 0.3390468527704897
+  },
+  "design_kw_no_design": {
+    "n": 61,
+    "df": 5,
+    "H": 21.613866580166675,
+    "p": 0.0006198915450330847,
+    "eta2": 0.3020703014575759
+  },
+  "direct_kw": {
+    "n": 61,
+    "df": 3,
+    "H": 13.000841880869965,
+    "p": 0.004634785176143427,
+    "eta2": 0.17545336633105202
+  },
+  "direct_ordinal": {
+    "rho": 0.2235071704615899,
+    "p": 0.0833604943774351,
+    "n": 61
+  },
+  "year": {
+    "rho": 0.17901213853540793,
+    "p": 0.16746833391982544,
+    "n": 61
+  },
+  "diversity": {
+    "rho": 0.5649069110283547,
+    "p": 2.109603179932851e-06,
+    "n": 61
+  },
+  "year_distribution": {
+    "n": 61,
+    "mean": 2021.672131147541,
+    "sd": 4.952175654785176,
+    "q1": 2021.0,
+    "median": 2023.0,
+    "q3": 2025.0,
+    "min": 2005,
+    "max": 2026,
+    "zero": 0,
+    "one": 0,
+    "two": 0,
+    "n_since_2022": 42
+  },
+  "mw": [
+    {
+      "a": "A_NetHaptic",
+      "b": "B_RoboticWorkload",
+      "n1": 19,
+      "n2": 17,
+      "U": 172.0,
+      "p_raw": 0.7462667981894513,
+      "abs_r_rb": 0.06501547987616108,
+      "p_Holm": 0.7463
+    },
+    {
+      "a": "A_NetHaptic",
+      "b": "C_VRPresenceFlow",
+      "n1": 19,
+      "n2": 14,
+      "U": 183.5,
+      "p_raw": 0.06404364423835875,
+      "abs_r_rb": 0.37969924812030076,
+      "p_Holm": 0.305
+    },
+    {
+      "a": "A_NetHaptic",
+      "b": "D_SurgicalDT",
+      "n1": 19,
+      "n2": 11,
+      "U": 151.5,
+      "p_raw": 0.04173541019825397,
+      "abs_r_rb": 0.44976076555023914,
+      "p_Holm": 0.2502
+    },
+    {
+      "a": "B_RoboticWorkload",
+      "b": "C_VRPresenceFlow",
+      "n1": 17,
+      "n2": 14,
+      "U": 153.0,
+      "p_raw": 0.17883993314973545,
+      "abs_r_rb": 0.2857142857142858,
+      "p_Holm": 0.5364
+    },
+    {
+      "a": "B_RoboticWorkload",
+      "b": "D_SurgicalDT",
+      "n1": 17,
+      "n2": 11,
+      "U": 133.5,
+      "p_raw": 0.06095779133695335,
+      "abs_r_rb": 0.427807486631016,
+      "p_Holm": 0.305
+    },
+    {
+      "a": "C_VRPresenceFlow",
+      "b": "D_SurgicalDT",
+      "n1": 14,
+      "n2": 11,
+      "U": 96.5,
+      "p_raw": 0.29062845016908945,
+      "abs_r_rb": 0.2532467532467533,
+      "p_Holm": 0.5812
+    }
+  ],
+  "domains": {
+    "q1_design": {
+      "n": 61,
+      "mean": 1.0491803278688525,
+      "sd": 0.5299757701441554,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "min": 0,
+      "max": 2,
+      "zero": 7,
+      "one": 44,
+      "two": 10
+    },
+    "q2_sample": {
+      "n": 61,
+      "mean": 1.1639344262295082,
+      "sd": 0.5531825457855197,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "min": 0,
+      "max": 2,
+      "zero": 5,
+      "one": 41,
+      "two": 15
+    },
+    "q3_comparator": {
+      "n": 61,
+      "mean": 1.1475409836065573,
+      "sd": 0.7710612940134416,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "min": 0,
+      "max": 2,
+      "zero": 14,
+      "one": 24,
+      "two": 23
+    },
+    "q4_objective": {
+      "n": 61,
+      "mean": 1.5901639344262295,
+      "sd": 0.7388515678702066,
+      "q1": 1.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "min": 0,
+      "max": 2,
+      "zero": 9,
+      "one": 7,
+      "two": 45
+    },
+    "q5_clinical_ext": {
+      "n": 61,
+      "mean": 1.0163934426229508,
+      "sd": 0.826474506134108,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 2.0,
+      "min": 0,
+      "max": 2,
+      "zero": 20,
+      "one": 20,
+      "two": 21
+    },
+    "q6_reporting": {
+      "n": 61,
+      "mean": 0.9344262295081968,
+      "sd": 0.512147519731584,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "min": 0,
+      "max": 2,
+      "zero": 10,
+      "one": 45,
+      "two": 6
+    },
+    "total_6domain": {
+      "n": 61,
+      "mean": 6.901639344262295,
+      "sd": 2.7428994272046436,
+      "q1": 6.0,
+      "median": 7.0,
+      "q3": 9.0,
+      "min": 0,
+      "max": 12,
+      "zero": 4,
+      "one": 1,
+      "two": 0
+    },
+    "total_5domain_no_design": {
+      "n": 61,
+      "mean": 5.852459016393443,
+      "sd": 2.3511420315368055,
+      "q1": 5.0,
+      "median": 6.0,
+      "q3": 7.0,
+      "min": 0,
+      "max": 10,
+      "zero": 4,
+      "one": 1,
+      "two": 2
+    }
+  },
+  "friedman": {
+    "chi2": 53.37425595238105,
+    "p": 2.8178523365957355e-10,
+    "df": 5,
+    "kendall_w": 0.17499756049961
+  },
+  "wilcoxon_obj_vs_sample": {
+    "W": 164.0,
+    "p": 8.867858299589544e-05,
+    "n": 61
+  },
+  "domain_spearman": [
+    {
+      "a": "q1_design",
+      "b": "q2_sample",
+      "rho": 0.5094398918589157,
+      "p": 2.7520609908031046e-05,
+      "n": 61
+    },
+    {
+      "a": "q1_design",
+      "b": "q3_comparator",
+      "rho": 0.5577990499002267,
+      "p": 3.009465130606091e-06,
+      "n": 61
+    },
+    {
+      "a": "q1_design",
+      "b": "q4_objective",
+      "rho": 0.44192230682482386,
+      "p": 0.0003630630363571776,
+      "n": 61
+    },
+    {
+      "a": "q1_design",
+      "b": "q5_clinical_ext",
+      "rho": 0.37465634429318573,
+      "p": 0.0029318358392551682,
+      "n": 61
+    },
+    {
+      "a": "q1_design",
+      "b": "q6_reporting",
+      "rho": 0.4420931189623044,
+      "p": 0.00036093722451704686,
+      "n": 61
+    },
+    {
+      "a": "q2_sample",
+      "b": "q3_comparator",
+      "rho": 0.21693797146339014,
+      "p": 0.09308347774715604,
+      "n": 61
+    },
+    {
+      "a": "q2_sample",
+      "b": "q4_objective",
+      "rho": 0.26721411405180573,
+      "p": 0.03735580089954094,
+      "n": 61
+    },
+    {
+      "a": "q2_sample",
+      "b": "q5_clinical_ext",
+      "rho": 0.3447989038415918,
+      "p": 0.006503561762728037,
+      "n": 61
+    },
+    {
+      "a": "q2_sample",
+      "b": "q6_reporting",
+      "rho": 0.4393837963345873,
+      "p": 0.0003960289584662232,
+      "n": 61
+    },
+    {
+      "a": "q3_comparator",
+      "b": "q4_objective",
+      "rho": 0.5458825857525472,
+      "p": 5.361716507750359e-06,
+      "n": 61
+    },
+    {
+      "a": "q3_comparator",
+      "b": "q5_clinical_ext",
+      "rho": 0.18798806961954595,
+      "p": 0.1468273405674678,
+      "n": 61
+    },
+    {
+      "a": "q3_comparator",
+      "b": "q6_reporting",
+      "rho": 0.35171546896613526,
+      "p": 0.005443129967104401,
+      "n": 61
+    },
+    {
+      "a": "q4_objective",
+      "b": "q5_clinical_ext",
+      "rho": 0.1230640500000692,
+      "p": 0.3447228506447162,
+      "n": 61
+    },
+    {
+      "a": "q4_objective",
+      "b": "q6_reporting",
+      "rho": 0.4174238971411131,
+      "p": 0.0008170847144001496,
+      "n": 61
+    },
+    {
+      "a": "q5_clinical_ext",
+      "b": "q6_reporting",
+      "rho": 0.3998989311797212,
+      "p": 0.001407700437008526,
+      "n": 61
+    }
+  ],
+  "domain_spearman_avg": 0.3746812333459976,
+  "domain_spearman_sig": 12,
+  "alpha": 0.7737071470075537,
+  "eig1": 3.014182927322634,
+  "eig1_pct": 50.2363821220439,
+  "citc": {
+    "q1_design": 0.6880768932222132,
+    "q2_sample": 0.5333749108443399,
+    "q3_comparator": 0.5290614962442146,
+    "q4_objective": 0.556252700737493,
+    "q5_clinical_ext": 0.36424146718451106,
+    "q6_reporting": 0.592839147497767
+  },
+  "groups": {
+    "A_NetHaptic": {
+      "n": 19,
+      "mean": 7.842105263157895,
+      "sd": 1.5004872502970805,
+      "q1": 7.0,
+      "median": 8.0,
+      "q3": 8.5,
+      "min": 5,
+      "max": 12,
+      "zero": 0,
+      "one": 0,
+      "two": 0,
+      "pct": 31.147540983606557,
+      "without_design": {
+        "n": 19,
+        "mean": 6.684210526315789,
+        "sd": 1.335524515310053,
+        "q1": 6.0,
+        "median": 7.0,
+        "q3": 7.0,
+        "min": 4,
+        "max": 10,
+        "zero": 0,
+        "one": 0,
+        "two": 0
+      }
+    },
+    "B_RoboticWorkload": {
+      "n": 17,
+      "mean": 7.764705882352941,
+      "sd": 2.1074098961968066,
+      "q1": 6.0,
+      "median": 8.0,
+      "q3": 9.0,
+      "min": 5,
+      "max": 12,
+      "zero": 0,
+      "one": 0,
+      "two": 0,
+      "pct": 27.86885245901639,
+      "without_design": {
+        "n": 17,
+        "mean": 6.647058823529412,
+        "sd": 1.7656860023298393,
+        "q1": 5.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "min": 4,
+        "max": 10,
+        "zero": 0,
+        "one": 0,
+        "two": 0
+      }
+    },
+    "C_VRPresenceFlow": {
+      "n": 14,
+      "mean": 6.357142857142857,
+      "sd": 2.7345972240938847,
+      "q1": 6.0,
+      "median": 6.0,
+      "q3": 7.75,
+      "min": 1,
+      "max": 11,
+      "zero": 0,
+      "one": 1,
+      "two": 0,
+      "pct": 22.950819672131146,
+      "without_design": {
+        "n": 14,
+        "mean": 5.214285714285714,
+        "sd": 2.2930856412794003,
+        "q1": 5.0,
+        "median": 5.0,
+        "q3": 6.75,
+        "min": 1,
+        "max": 9,
+        "zero": 0,
+        "one": 1,
+        "two": 2
+      }
+    },
+    "D_SurgicalDT": {
+      "n": 11,
+      "mean": 4.636363636363637,
+      "sd": 3.9057067804106147,
+      "q1": 0.0,
+      "median": 6.0,
+      "q3": 8.0,
+      "min": 0,
+      "max": 9,
+      "zero": 4,
+      "one": 0,
+      "two": 0,
+      "pct": 18.0327868852459,
+      "without_design": {
+        "n": 11,
+        "mean": 4.0,
+        "sd": 3.3763886032268267,
+        "q1": 0.0,
+        "median": 5.0,
+        "q3": 6.5,
+        "min": 0,
+        "max": 8,
+        "zero": 4,
+        "one": 0,
+        "two": 0
+      }
+    }
+  },
+  "design": {
+    "ExpSim": {
+      "n": 32,
+      "mean": 7.6875,
+      "sd": 1.9081742667424442,
+      "q1": 6.75,
+      "median": 8.0,
+      "q3": 9.0,
+      "min": 3,
+      "max": 12,
+      "zero": 0,
+      "one": 0,
+      "two": 0,
+      "pct": 52.459016393442624,
+      "without_design": {
+        "n": 32,
+        "mean": 6.4375,
+        "sd": 1.6251550794487475,
+        "q1": 5.75,
+        "median": 6.5,
+        "q3": 7.0,
+        "min": 2,
+        "max": 10,
+        "zero": 0,
+        "one": 0,
+        "two": 1
+      }
+    },
+    "ObsTechEval": {
+      "n": 11,
+      "mean": 6.454545454545454,
+      "sd": 1.6348477827391983,
+      "q1": 6.0,
+      "median": 6.0,
+      "q3": 7.5,
+      "min": 3,
+      "max": 9,
+      "zero": 0,
+      "one": 0,
+      "two": 0,
+      "pct": 18.0327868852459,
+      "without_design": {
+        "n": 11,
+        "mean": 5.454545454545454,
+        "sd": 1.6348477827391983,
+        "q1": 5.0,
+        "median": 5.0,
+        "q3": 6.5,
+        "min": 2,
+        "max": 8,
+        "zero": 0,
+        "one": 0,
+        "two": 1
+      }
+    },
+    "PoCTechDev": {
+      "n": 6,
+      "mean": 5.333333333333333,
+      "sd": 2.581988897471611,
+      "q1": 5.0,
+      "median": 5.5,
+      "q3": 6.0,
+      "min": 1,
+      "max": 9,
+      "zero": 0,
+      "one": 1,
+      "two": 0,
+      "pct": 9.836065573770492,
+      "without_design": {
+        "n": 6,
+        "mean": 4.833333333333333,
+        "sd": 2.3166067138525404,
+        "q1": 4.25,
+        "median": 5.0,
+        "q3": 5.75,
+        "min": 1,
+        "max": 8,
+        "zero": 0,
+        "one": 1,
+        "two": 0
+      }
+    },
+    "ProspCtrlObs": {
+      "n": 6,
+      "mean": 8.5,
+      "sd": 1.0488088481701516,
+      "q1": 8.0,
+      "median": 8.5,
+      "q3": 9.0,
+      "min": 7,
+      "max": 10,
+      "zero": 0,
+      "one": 0,
+      "two": 0,
+      "pct": 9.836065573770492,
+      "without_design": {
+        "n": 6,
+        "mean": 7.5,
+        "sd": 1.0488088481701516,
+        "q1": 7.0,
+        "median": 7.5,
+        "q3": 8.0,
+        "min": 6,
+        "max": 9,
+        "zero": 0,
+        "one": 0,
+        "two": 0
+      }
+    },
+    "RCT": {
+      "n": 2,
+      "mean": 10.5,
+      "sd": 2.1213203435596424,
+      "q1": 9.75,
+      "median": 10.5,
+      "q3": 11.25,
+      "min": 9,
+      "max": 12,
+      "zero": 0,
+      "one": 0,
+      "two": 0,
+      "pct": 3.278688524590164,
+      "without_design": {
+        "n": 2,
+        "mean": 8.5,
+        "sd": 2.1213203435596424,
+        "q1": 7.75,
+        "median": 8.5,
+        "q3": 9.25,
+        "min": 7,
+        "max": 10,
+        "zero": 0,
+        "one": 0,
+        "two": 0
+      }
+    },
+    "ReviewPersp": {
+      "n": 4,
+      "mean": 0.0,
+      "sd": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "min": 0,
+      "max": 0,
+      "zero": 4,
+      "one": 0,
+      "two": 0,
+      "pct": 6.557377049180328,
+      "without_design": {
+        "n": 4,
+        "mean": 0.0,
+        "sd": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "min": 0,
+        "max": 0,
+        "zero": 4,
+        "one": 0,
+        "two": 0
+      }
+    }
+  },
+  "directness": {
+    "AdjHCI": {
+      "n": 2,
+      "mean": 5.0,
+      "sd": 2.8284271247461903,
+      "q1": 4.0,
+      "median": 5.0,
+      "q3": 6.0,
+      "min": 3,
+      "max": 7,
+      "zero": 0,
+      "one": 0,
+      "two": 0,
+      "pct": 3.278688524590164,
+      "without_design": {
+        "n": 2,
+        "mean": 4.0,
+        "sd": 2.8284271247461903,
+        "q1": 3.0,
+        "median": 4.0,
+        "q3": 5.0,
+        "min": 2,
+        "max": 6,
+        "zero": 0,
+        "one": 0,
+        "two": 1
+      }
+    },
+    "ConceptSec": {
+      "n": 4,
+      "mean": 0.0,
+      "sd": 0.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "min": 0,
+      "max": 0,
+      "zero": 4,
+      "one": 0,
+      "two": 0,
+      "pct": 6.557377049180328,
+      "without_design": {
+        "n": 4,
+        "mean": 0.0,
+        "sd": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "min": 0,
+        "max": 0,
+        "zero": 4,
+        "one": 0,
+        "two": 0
+      }
+    },
+    "Direct": {
+      "n": 27,
+      "mean": 7.37037037037037,
+      "sd": 1.757361399462014,
+      "q1": 6.0,
+      "median": 7.0,
+      "q3": 8.5,
+      "min": 3,
+      "max": 12,
+      "zero": 0,
+      "one": 0,
+      "two": 0,
+      "pct": 44.26229508196721,
+      "without_design": {
+        "n": 27,
+        "mean": 6.2592592592592595,
+        "sd": 1.5833895626542784,
+        "q1": 5.5,
+        "median": 6.0,
+        "q3": 7.0,
+        "min": 2,
+        "max": 10,
+        "zero": 0,
+        "one": 0,
+        "two": 1
+      }
+    },
+    "SurgDirect": {
+      "n": 28,
+      "mean": 7.571428571428571,
+      "sd": 2.332199270892914,
+      "q1": 6.0,
+      "median": 8.0,
+      "q3": 9.0,
+      "min": 1,
+      "max": 12,
+      "zero": 0,
+      "one": 1,
+      "two": 0,
+      "pct": 45.90163934426229,
+      "without_design": {
+        "n": 28,
+        "mean": 6.428571428571429,
+        "sd": 1.9327311596416445,
+        "q1": 5.0,
+        "median": 7.0,
+        "q3": 8.0,
+        "min": 1,
+        "max": 10,
+        "zero": 0,
+        "one": 1,
+        "two": 0
+      }
+    }
+  },
+  "source": {
+    "PubMed": 44,
+    "IEEE": 12,
+    "ACM": 3,
+    "Hand_AdjHCI": 2
+  },
+  "source_group": {
+    "ACM": {
+      "A_NetHaptic": 1,
+      "B_RoboticWorkload": 1,
+      "C_VRPresenceFlow": 1
+    },
+    "Hand_AdjHCI": {
+      "C_VRPresenceFlow": 2
+    },
+    "IEEE": {
+      "A_NetHaptic": 4,
+      "B_RoboticWorkload": 3,
+      "D_SurgicalDT": 3,
+      "C_VRPresenceFlow": 2
+    },
+    "PubMed": {
+      "A_NetHaptic": 14,
+      "B_RoboticWorkload": 13,
+      "C_VRPresenceFlow": 9,
+      "D_SurgicalDT": 8
+    }
+  },
+  "eng_db_count": 15,
+  "eng_db_indicators": {
+    "ind_tech": 10,
+    "ind_subj_wl": 12,
+    "ind_physio": 3,
+    "ind_psych": 1,
+    "ind_perf": 13,
+    "ind_clin": 0
+  },
+  "eng_db_tech_psych_both": 0,
+  "flag": {
+    "Partial": 41,
+    "Reported": 15,
+    "NA_NonHuman": 5
+  },
+  "flag_score": [
+    {
+      "flag": "NA_NonHuman",
+      "score": 0,
+      "n": 5
+    },
+    {
+      "flag": "Partial",
+      "score": 1,
+      "n": 41
+    },
+    {
+      "flag": "Reported",
+      "score": 2,
+      "n": 15
+    }
+  ],
+  "n_human": 56,
+  "indicator": {
+    "ind_tech": 29,
+    "ind_subj_wl": 30,
+    "ind_physio": 17,
+    "ind_psych": 10,
+    "ind_perf": 45,
+    "ind_clin": 6
+  },
+  "group_indicator": {
+    "A_NetHaptic": {
+      "ind_tech": 19,
+      "ind_subj_wl": 8,
+      "ind_physio": 2,
+      "ind_psych": 0,
+      "ind_perf": 15,
+      "ind_clin": 4
+    },
+    "B_RoboticWorkload": {
+      "ind_tech": 2,
+      "ind_subj_wl": 11,
+      "ind_physio": 12,
+      "ind_psych": 0,
+      "ind_perf": 14,
+      "ind_clin": 0
+    },
+    "C_VRPresenceFlow": {
+      "ind_tech": 2,
+      "ind_subj_wl": 7,
+      "ind_physio": 3,
+      "ind_psych": 10,
+      "ind_perf": 9,
+      "ind_clin": 0
+    },
+    "D_SurgicalDT": {
+      "ind_tech": 6,
+      "ind_subj_wl": 4,
+      "ind_physio": 0,
+      "ind_psych": 0,
+      "ind_perf": 7,
+      "ind_clin": 2
+    }
+  },
+  "pair": [
+    {
+      "a": "ind_tech",
+      "b": "ind_subj_wl",
+      "both": 16,
+      "only_a": 13,
+      "only_b": 14,
+      "neither": 18,
+      "jaccard": 0.37209302325581395,
+      "phi": 0.11410125017309912,
+      "fisher_p": 0.44615337652751597,
+      "permutation_p": 0.44807551924480754,
+      "fisher_q_exact": 0.9143643714739955,
+      "fisher_q": 0.91436,
+      "permutation_q": 0.96017
+    },
+    {
+      "a": "ind_tech",
+      "b": "ind_physio",
+      "both": 2,
+      "only_a": 27,
+      "only_b": 15,
+      "neither": 17,
+      "jaccard": 0.045454545454545456,
+      "phi": -0.4452963369245324,
+      "fisher_p": 0.0005371777568858498,
+      "permutation_p": 0.00043999560004399956,
+      "fisher_q_exact": 0.007031345887333963,
+      "fisher_q": 0.00705,
+      "permutation_q": 0.0066
+    },
+    {
+      "a": "ind_tech",
+      "b": "ind_psych",
+      "both": 0,
+      "only_a": 29,
+      "only_b": 10,
+      "neither": 22,
+      "jaccard": 0.0,
+      "phi": -0.42154012671556274,
+      "fisher_p": 0.0009375127849778617,
+      "permutation_p": 0.001049989500104999,
+      "fisher_q_exact": 0.007031345887333963,
+      "fisher_q": 0.00705,
+      "permutation_q": 0.00788
+    },
+    {
+      "a": "ind_tech",
+      "b": "ind_perf",
+      "both": 24,
+      "only_a": 5,
+      "only_b": 21,
+      "neither": 11,
+      "jaccard": 0.48,
+      "phi": 0.19451669771424565,
+      "fisher_p": 0.15470071572569966,
+      "permutation_p": 0.15569844301556984,
+      "fisher_q_exact": 0.5801276839713737,
+      "fisher_q": 0.58012,
+      "permutation_q": 0.58388
+    },
+    {
+      "a": "ind_tech",
+      "b": "ind_clin",
+      "both": 5,
+      "only_a": 24,
+      "only_b": 1,
+      "neither": 31,
+      "jaccard": 0.16666666666666666,
+      "phi": 0.23672293545697862,
+      "fisher_p": 0.09331539462716251,
+      "permutation_p": 0.09235907640923591,
+      "fisher_q_exact": 0.46657697313581253,
+      "fisher_q": 0.4666,
+      "permutation_q": 0.4618
+    },
+    {
+      "a": "ind_subj_wl",
+      "b": "ind_physio",
+      "both": 8,
+      "only_a": 22,
+      "only_b": 9,
+      "neither": 22,
+      "jaccard": 0.20512820512820512,
+      "phi": -0.026377304180641305,
+      "fisher_p": 1.0,
+      "permutation_p": 1.0,
+      "fisher_q_exact": 1.0,
+      "fisher_q": 1.0,
+      "permutation_q": 1.0
+    },
+    {
+      "a": "ind_subj_wl",
+      "b": "ind_psych",
+      "both": 4,
+      "only_a": 26,
+      "only_b": 6,
+      "neither": 25,
+      "jaccard": 0.1111111111111111,
+      "phi": -0.08131327714888593,
+      "fisher_p": 0.7314914971791964,
+      "permutation_p": 0.7316326836731633,
+      "fisher_q_exact": 0.9143643714739955,
+      "fisher_q": 0.91436,
+      "permutation_q": 0.99768
+    },
+    {
+      "a": "ind_subj_wl",
+      "b": "ind_perf",
+      "both": 24,
+      "only_a": 6,
+      "only_b": 21,
+      "neither": 10,
+      "jaccard": 0.47058823529411764,
+      "phi": 0.13931475927028575,
+      "fisher_p": 0.3844467305276925,
+      "permutation_p": 0.3847761522384776,
+      "fisher_q_exact": 0.9143643714739955,
+      "fisher_q": 0.91436,
+      "permutation_q": 0.96017
+    },
+    {
+      "a": "ind_subj_wl",
+      "b": "ind_clin",
+      "both": 4,
+      "only_a": 26,
+      "only_b": 2,
+      "neither": 29,
+      "jaccard": 0.125,
+      "phi": 0.11552647702909496,
+      "fisher_p": 0.42482195346660623,
+      "permutation_p": 0.4259157408425916,
+      "fisher_q_exact": 0.9143643714739955,
+      "fisher_q": 0.91436,
+      "permutation_q": 0.96017
+    },
+    {
+      "a": "ind_physio",
+      "b": "ind_psych",
+      "both": 3,
+      "only_a": 14,
+      "only_b": 7,
+      "neither": 37,
+      "jaccard": 0.125,
+      "phi": 0.021047836686239253,
+      "fisher_p": 1.0,
+      "permutation_p": 1.0,
+      "fisher_q_exact": 1.0,
+      "fisher_q": 1.0,
+      "permutation_q": 1.0
+    },
+    {
+      "a": "ind_physio",
+      "b": "ind_perf",
+      "both": 14,
+      "only_a": 3,
+      "only_b": 31,
+      "neither": 13,
+      "jaccard": 0.2916666666666667,
+      "phi": 0.1212754680727663,
+      "fisher_p": 0.5184787564342151,
+      "permutation_p": 0.5160748392516075,
+      "fisher_q_exact": 0.9143643714739955,
+      "fisher_q": 0.91436,
+      "permutation_q": 0.96303
+    },
+    {
+      "a": "ind_physio",
+      "b": "ind_clin",
+      "both": 1,
+      "only_a": 16,
+      "only_b": 5,
+      "neither": 39,
+      "jaccard": 0.045454545454545456,
+      "phi": -0.08252320524350878,
+      "fisher_p": 1.0,
+      "permutation_p": 0.6673033269667303,
+      "fisher_q_exact": 1.0,
+      "fisher_q": 1.0,
+      "permutation_q": 0.99768
+    },
+    {
+      "a": "ind_psych",
+      "b": "ind_perf",
+      "both": 7,
+      "only_a": 3,
+      "only_b": 38,
+      "neither": 13,
+      "jaccard": 0.14583333333333334,
+      "phi": -0.03795565581410584,
+      "fisher_p": 0.7131604004076169,
+      "permutation_p": 1.0,
+      "fisher_q_exact": 0.9143643714739955,
+      "fisher_q": 0.91436,
+      "permutation_q": 1.0
+    },
+    {
+      "a": "ind_psych",
+      "b": "ind_clin",
+      "both": 0,
+      "only_a": 10,
+      "only_b": 6,
+      "neither": 45,
+      "jaccard": 0.0,
+      "phi": -0.14625448482542597,
+      "fisher_p": 0.5769393494563169,
+      "permutation_p": 0.5778242217577825,
+      "fisher_q_exact": 0.9143643714739955,
+      "fisher_q": 0.91436,
+      "permutation_q": 0.96303
+    },
+    {
+      "a": "ind_perf",
+      "b": "ind_clin",
+      "both": 4,
+      "only_a": 41,
+      "only_b": 2,
+      "neither": 14,
+      "jaccard": 0.0851063829787234,
+      "phi": -0.05333964609104417,
+      "fisher_p": 0.6479421335529277,
+      "permutation_p": 1.0,
+      "fisher_q_exact": 0.9143643714739955,
+      "fisher_q": 0.91436,
+      "permutation_q": 1.0
+    }
+  ],
+  "historical_pair": {
+    "match_key": "paper_id",
+    "ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "S28",
+      "S29",
+      "S30",
+      "S31",
+      "S32",
+      "S33",
+      "S34",
+      "S35",
+      "S36",
+      "S37",
+      "S38",
+      "S39",
+      "S40",
+      "S41",
+      "S42",
+      "S43",
+      "S44"
+    ],
+    "old": {
+      "n": 43,
+      "mean": 4.8604651162790695,
+      "sd": 2.1109848226297605,
+      "q1": 3.5,
+      "median": 5.0,
+      "q3": 6.0,
+      "min": 0,
+      "max": 9,
+      "zero": 1,
+      "one": 2,
+      "two": 2
+    },
+    "current": {
+      "n": 43,
+      "mean": 6.534883720930233,
+      "sd": 3.081039073408765,
+      "q1": 5.0,
+      "median": 7.0,
+      "q3": 9.0,
+      "min": 0,
+      "max": 12,
+      "zero": 4,
+      "one": 1,
+      "two": 0
+    },
+    "n_up": 33,
+    "n_down": 5,
+    "n_equal": 5,
+    "wilcoxon": {
+      "W": 98.0,
+      "p": 6.784171835219169e-05,
+      "n": 43
+    },
+    "spearman": {
+      "rho": 0.5493639612583958,
+      "p": 0.00013604513999048497,
+      "n": 43
+    }
+  }
+}
