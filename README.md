@@ -4,6 +4,110 @@
 
 이 패키지는 최종 본문 분석에 사용한 **61편의 문헌 단위 코딩 자료**를 담습니다. 앞서 검토한 60편 장부나 최초 제출본의 45편 자료와는 별도 판본입니다. 이곳의 자료는 문헌 코딩이며 새로운 참가자 자료나 실험 결과가 아닙니다.
 
+## 연구 구조도
+
+### 1. 본 연구에서 수행한 신속 근거지도
+
+```mermaid
+flowchart TD
+    db["PubMed · IEEE Xplore · ACM Digital Library<br/>검색식 12개 · 1,531건"] --> pool["인접 연구 2건 추가 · 총 1,533건"]
+    pool -->|중복 68건 제거| screen["제목·초록 선별 1,465건"]
+    screen -->|1,401건 제외| seek["원문 확보 시도 64건"]
+    seek -->|미확보 2건| assess["원문 검토 62건"]
+    assess -->|동일 자료원 1건 제외| included["최종 61편 · 4개 근거군"]
+    included --> quality["6개 영역 품질평가<br/>근거군 비교와 민감도 분석"]
+    included --> indicators["6개 측정 지표 범주<br/>공출현 분석"]
+    quality --> map["경로별 근거와 연구 공백 정리"]
+    indicators --> map
+```
+
+원격수술 네트워크·햅틱 19편, 로봇수술 작업부하 17편, 수술 VR/AR 실재감·플로 14편, 수술 디지털 트윈 11편을 분석했습니다. 코더 간 신뢰도는 별도 검증 표본의 **합의 전 판정**으로 계산했습니다. 선별 50건과 원문 18편은 최종 61편에 더해지는 문헌 수가 아닙니다.
+
+### 2. 후속 실험에서 검증할 원격수술 HCI 모형
+
+원고 그림 1과 가설 H1–H6을 요약했습니다. 화살표는 후속 연구에서 검증할 가설을 나타냅니다. 문헌의 측정 지표가 함께 나타나는 빈도만으로는 인과관계를 확인할 수 없습니다.
+
+```mermaid
+flowchart TD
+    dt["디지털 트윈 설계 기능<br/>양방향 동기화 충실도 · 지연 보상 예측 표시<br/>가상 사전시험 · 환자 상태 증강"]
+    dt --> x["다차원적 상호작용성<br/>감각적 · 의미적 · 행동적"]
+    x -->|H1 · H1a–H1c| presence["텔레프레즌스"]
+    presence -->|H2| flow["플로"]
+    flow -->|H3 역U자| allocation["인지 자원 배분<br/>자원 동원 수준과 감시 여유"]
+    allocation -->|H4 자원 동원과 수행의 역U자 관계| performance["객관적 과제 수행"]
+    allocation -->|H4 감시 여유 증가| safety["안전 관련 사건 위험 감소"]
+    x -->|H5 직접효과| performance
+    flow -.->|과도한 몰입| warning["상황인식과 경고 탐지 저하 가능성"]
+```
+
+**H6의 순차 간접효과**는 상호작용성이 텔레프레즌스, 플로, 인지 자원 배분을 차례로 거쳐 객관적 수행에 미치는 효과입니다. H3과 H4의 비선형성을 고려해 몰입 수준에 따라 이 효과가 달라지는지 검토합니다.
+
+## 폴더 구조도
+
+최상위 폴더에 분석 장부와 실행 코드가 있습니다. 하위 폴더 3개에는 검색·선별 기록, 신뢰도 검증 자료, 통계 결과를 구분해 두었습니다.
+
+```mermaid
+flowchart TD
+    root["심사용 재현자료 · 37개 파일"]
+    root --> top["최상위 파일 · 16개"]
+    root --> search["search/ · 4개"]
+    root --> rel["reliability/ · 6개"]
+    root --> stats["statistics/ · 11개"]
+    top --> data["61편 장부와 분석 코드<br/>판정 근거와 변경 이력"]
+    search --> flow["검색식 12개와 선별 1,465건<br/>선정 흐름과 판정 기록"]
+    rel --> check["선별 50건과 원문 18편<br/>합의 기록과 표 8 재계산"]
+    stats --> result["주 분석과 민감도 분석<br/>측정 지표 공출현 결과"]
+```
+
+**분석 결과를 확인하려면** [61편 장부](./dataset_61.csv)와 [분석 코드](./quant.py)를 먼저 보고, 재계산한 값을 [통계 결과](./statistics/quant.json)와 비교합니다. **표 8**은 [합의 전 판정 자료](./reliability/)와 [신뢰도 계산 코드](./reliability/reliability.py)를 사용해 별도로 재현합니다.
+
+<details>
+<summary>폴더별 전체 파일 목록 보기 (37개)</summary>
+
+- **최상위 폴더** (16개)
+  - [`.gitattributes`](./.gitattributes)
+  - [`.gitignore`](./.gitignore)
+  - [`LICENSE`](./LICENSE)
+  - [`README.md`](./README.md)
+  - [`SHA256SUMS.txt`](./SHA256SUMS.txt)
+  - [`audit_31.csv`](./audit_31.csv)
+  - [`change_log.csv`](./change_log.csv)
+  - [`change_log_v3.10_fulltext.csv`](./change_log_v3.10_fulltext.csv)
+  - [`change_log_v3.7_package.csv`](./change_log_v3.7_package.csv)
+  - [`change_log_v3.9_S59.csv`](./change_log_v3.9_S59.csv)
+  - [`dataset_61.csv`](./dataset_61.csv)
+  - [`figures.py`](./figures.py)
+  - [`historical_0930_table6.csv`](./historical_0930_table6.csv)
+  - [`historical_45_evidence_crosswalk.csv`](./historical_45_evidence_crosswalk.csv)
+  - [`prisma_expected61.json`](./prisma_expected61.json)
+  - [`quant.py`](./quant.py)
+- **`search/`** (4개)
+  - [`decisions.csv`](./search/decisions.csv)
+  - [`flow.csv`](./search/flow.csv)
+  - [`queries.csv`](./search/queries.csv)
+  - [`screening.csv`](./search/screening.csv)
+- **`reliability/`** (6개)
+  - [`consensus_49_cells.csv`](./reliability/consensus_49_cells.csv)
+  - [`fulltext18_precensus_long.csv`](./reliability/fulltext18_precensus_long.csv)
+  - [`post_consensus_adjustments_16papers_21cells.csv`](./reliability/post_consensus_adjustments_16papers_21cells.csv)
+  - [`reliability.py`](./reliability/reliability.py)
+  - [`screening50_precensus.csv`](./reliability/screening50_precensus.csv)
+  - [`table8_reproduced.csv`](./reliability/table8_reproduced.csv)
+- **`statistics/`** (11개)
+  - [`design.csv`](./statistics/design.csv)
+  - [`directness.csv`](./statistics/directness.csv)
+  - [`domain_spearman.csv`](./statistics/domain_spearman.csv)
+  - [`domains.csv`](./statistics/domains.csv)
+  - [`flag_score.csv`](./statistics/flag_score.csv)
+  - [`group_indicator.csv`](./statistics/group_indicator.csv)
+  - [`groups.csv`](./statistics/groups.csv)
+  - [`mw.csv`](./statistics/mw.csv)
+  - [`pair.csv`](./statistics/pair.csv)
+  - [`quant.json`](./statistics/quant.json)
+  - [`sens.csv`](./statistics/sens.csv)
+
+</details>
+
 ## 파일 구성
 
 | 파일 | 내용 |
